@@ -1,62 +1,741 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suraj S (@mochiron-desu) - Full Stack Developer</title>
+    <meta name="description" content="Editorial notebook and portfolio of Suraj S (@mochiron-desu), a Full Stack Developer in Bengaluru building distributed backend systems, data pipelines, CLI utilities, and thoughtful web builds.">
     <meta name="author" content="Suraj S">
     <meta name="robots" content="index, follow">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/mochiron-desu/mochiron-desu.github.io/refs/heads/main/favicon/android-chrome-192x192.png">
+    <meta name="theme-color" content="#121110">
+
+    <!-- TODO: Replace TODO_PRODUCTION_URL with confirmed production domain (e.g. https://mochiron-desu.github.io/) -->
+    <link rel="canonical" href="TODO_PRODUCTION_URL">
+
+    <!-- Open Graph & Social Metadata -->
+    <meta property="og:type" content="website">
+    <!-- TODO: Replace TODO_PRODUCTION_URL with confirmed production domain -->
+    <meta property="og:url" content="TODO_PRODUCTION_URL">
+    <meta property="og:title" content="Suraj S (@mochiron-desu) - Full Stack Developer">
+    <meta property="og:description" content="Full Stack Developer in Bengaluru working with Node.js, Apollo GraphQL Federation, Python, PostgreSQL, Azure data pipelines, and quiet weekend tools.">
+    <!-- TODO: Replace TODO_OG_IMAGE_URL with a 1200x630 social preview image URL -->
+    <meta property="og:image" content="TODO_OG_IMAGE_URL">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Suraj S (@mochiron-desu) - Full Stack Developer portfolio">
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Suraj S (@mochiron-desu) - Full Stack Developer">
+    <meta name="twitter:description" content="Full Stack Developer in Bengaluru: backend architecture, data pipelines, full-stack apps, bots, and CLIs.">
+    <!-- TODO: Replace TODO_OG_IMAGE_URL with a 1200x630 social preview image URL -->
+    <meta name="twitter:image" content="TODO_OG_IMAGE_URL">
+
+    <!-- JSON-LD Person Schema -->
+    <!-- TODO: Replace TODO_PRODUCTION_URL in JSON-LD once production domain is confirmed -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Suraj S.",
+        "alternateName": "@mochiron-desu",
+        "jobTitle": "Full Stack Developer",
+        "url": "TODO_PRODUCTION_URL",
+        "sameAs": [
+            "https://github.com/mochiron-desu",
+            "https://www.linkedin.com/in/suraj2003s"
+        ]
+    }
+    </script>
+
+    <!-- Local Relative Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="icon" href="favicon/favicon.ico">
     <link rel="manifest" href="favicon/site.webmanifest">
+
+    <!-- Google Fonts: Newsreader, IBM Plex Sans, IBM Plex Mono (with display=swap & preload) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&display=swap">
+
+    <!-- Pre-paint theme initialization: follows prefers-color-scheme on first visit, then persists manual choice -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var theme;
+                if (saved === 'light' || saved === 'dark') {
+                    theme = saved;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                    theme = 'light';
+                } else {
+                    theme = 'dark';
+                }
+                var isDark = theme === 'dark';
+                document.documentElement.classList.toggle('dark', isDark);
+                document.documentElement.setAttribute('data-theme', theme);
+                var themeMeta = document.querySelector('meta[name="theme-color"]');
+                if (themeMeta) {
+                    themeMeta.setAttribute('content', isDark ? '#121110' : '#F4F0E8');
+                }
+            } catch (e) {
+                document.documentElement.classList.add('dark');
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
     <link rel="stylesheet" href="style.css">
-    <title>Loading...</title>
 </head>
 <body>
-    <button class="theme-switch" onclick="toggleTheme()" aria-label="Toggle theme">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/>
-            <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/>
-            <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-        </svg>
-    </button>
-    <div class="container">
-        <header>
-            <h1 id="name"></h1>
-            <p id="role"></p>
-            <div class="social-links">
-                <a id="email" href="" class="social-link" aria-label="Email">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                        <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                </a>
-                <a id="linkedin" href="" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                        <rect x="2" y="9" width="4" height="12"></rect>
-                        <circle cx="4" cy="4" r="2"></circle>
-                    </svg>
-                </a>
-                <a id="github" href="" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                    </svg>
-                </a>
-            </div>
-        </header>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-        <div id="sections-container">
-            <!-- Sections will be dynamically populated -->
+    <header id="site-header" class="site-header">
+        <div class="container header-inner">
+            <a href="#site-header" class="brand" aria-label="Suraj S home">
+                <span class="brand-name">Suraj S</span>
+                <span class="brand-handle">@mochiron-desu</span>
+                <span class="brand-jp" lang="ja">もちろん</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Primary navigation">
+                <ul id="nav-links" class="nav-links">
+                    <li><a href="#flagships" class="nav-link">Selected Work</a></li>
+                    <li><a href="#project-index" class="nav-link">Project Index</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#stack" class="nav-link">Working Stack</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Dark theme active. Switch to light theme"
+                    aria-pressed="true"
+                >
+                    <svg class="theme-icon icon-moon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                    <svg class="theme-icon icon-sun" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    <span class="theme-label">Night</span>
+                </button>
+
+                <button
+                    type="button"
+                    id="mobile-menu-toggle"
+                    class="mobile-menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="nav-links"
+                >
+                    <span class="menu-toggle-label">Menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="page-main">
+        <!-- Editorial Hero & Asymmetric Metadata Rail -->
+        <section id="hero" class="hero-section" aria-labelledby="hero-name">
+            <div class="container hero-layout">
+                <div class="hero-prose">
+                    <p class="hero-kicker">A Quiet Corner of the Internet</p>
+                    <h1 id="hero-name" class="hero-name">Logic for the daylight hours, music and odd little systems after midnight.</h1>
+
+                    <div class="hero-body">
+                        <p>
+                            I am Suraj S, writing code from Bengaluru under the handle <span class="footnote-anchor"><span class="mono">@mochiron-desu</span>.<sup><a id="ref-1" href="#note-1" class="footnote-ref" aria-label="Footnote 1">[1]</a></sup></span> By day at Taabi Mobility, I build federated GraphQL microservices, Azure data pipelines, and real-time PostgreSQL telematics queries that have to stay steady under heavy production load.
+                        </p>
+                        <p>
+                            I am happiest at the seam where strict structure meets human feeling: a clean database index or an idempotent webhook on one desk, a chord progression or an absurd chess variant on the <span class="footnote-anchor">other.<sup><a id="ref-2" href="#note-2" class="footnote-ref" aria-label="Footnote 2">[2]</a></sup></span> This site is a small notebook of what I ship, what I maintain, and what keeps me curious.
+                        </p>
+                    </div>
+                </div>
+
+                <aside id="hero-meta" class="hero-meta" aria-label="Current coordinates and links">
+                    <dl class="meta-list">
+                        <div class="meta-item">
+                            <dt>Local Time</dt>
+                            <dd><time id="ist-clock" class="ist-clock">--:--:-- IST</time></dd>
+                        </div>
+                        <div class="meta-item">
+                            <dt>Role</dt>
+                            <dd>Full Stack Developer, Taabi Mobility</dd>
+                        </div>
+                        <div class="meta-item">
+                            <dt>Based in</dt>
+                            <dd>Bengaluru, India</dd>
+                        </div>
+                        <div class="meta-item meta-links-group">
+                            <dt>Elsewhere</dt>
+                            <dd>
+                                <ul class="meta-links">
+                                    <li><a href="https://github.com/mochiron-desu" target="_blank" rel="noopener noreferrer" class="ext-link">GitHub (@mochiron-desu)<span class="ext-arrow" aria-hidden="true">&#8599;</span></a></li>
+                                    <li><a href="https://www.linkedin.com/in/suraj2003s" target="_blank" rel="noopener noreferrer" class="ext-link">LinkedIn (in/suraj2003s)<span class="ext-arrow" aria-hidden="true">&#8599;</span></a></li>
+                                    <li><a href="mailto:suraj2003.work@gmail.com">Email (suraj2003.work@gmail.com)</a></li>
+                                    <li><a href="assets/Suraj_S_Resume.pdf" target="_blank" rel="noopener noreferrer" class="ext-link">Resume / CV (PDF)<span class="ext-arrow" aria-hidden="true">&#8599;</span></a></li>
+                                </ul>
+                            </dd>
+                        </div>
+                    </dl>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Selected Work: Top 3 Flagship Builds -->
+        <section id="flagships" class="content-section" aria-labelledby="flagships-heading">
+            <div class="container">
+                <header class="section-head">
+                    <h2 id="flagships-heading" class="section-title">Selected Work</h2>
+                    <p class="section-lead">Three builds with fuller room to breathe: a private pocket terminal, an autonomous audio pipeline, and a chess rules engine.</p>
+                </header>
+
+                <div class="flagships-list">
+                    <!-- Flagship 1: LapDeck -->
+                    <article class="flagship-row" data-project-id="lap-deck" data-stack="Dart,Flutter,WireGuard Mesh,PTY Terminal,Android Keystore">
+                        <div class="flagship-copy">
+                            <div class="flagship-meta">
+                                <span class="flagship-kind">Systems / Mobile Mesh Client</span>
+                                <span class="flagship-year">Open Source</span>
+                            </div>
+                            <h3 class="flagship-title">LapDeck</h3>
+                            <p class="flagship-summary">
+                                A high-density Android remote host manager and tactical deck communicating directly over an encrypted WireGuard (Tailscale) mesh network.
+                            </p>
+                            <p class="flagship-detail">
+                                Built so personal development machines stay observable and controllable from a phone without exposing public SSH ports. Combines live host telemetry and process inspection with an embedded xterm-256color PTY bay and Android Keystore credential isolation.
+                            </p>
+                            <p class="flagship-stack">Dart &middot; Flutter &middot; WireGuard Mesh &middot; PTY Terminal &middot; Android Keystore</p>
+                            <div class="flagship-links">
+                                <a href="https://github.com/mochiron-desu/lap-deck" target="_blank" rel="noopener noreferrer" class="ext-link">Source on GitHub<span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+                            </div>
+                        </div>
+
+                        <div class="flagship-media" data-project-media="lap-deck">
+                            <figure id="media-lap-deck-arch" class="specimen-frame media-panel" data-media-panel="architecture">
+                                <div class="arch-svg-wrap">
+                                    <svg id="specimen-lap-deck" viewBox="0 0 520 300" width="520" height="300" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title-specimen-lapdeck desc-specimen-lapdeck">
+                                        <title id="title-specimen-lapdeck">LapDeck encrypted WireGuard mesh and boundary diagram</title>
+                                        <desc id="desc-specimen-lapdeck">Architecture diagram showing the Flutter Android Deck with an xterm-256color PTY bay and Android Keystore vault communicating bidirectionally over a private Tailscale WireGuard mesh tunnel to a Personal Host running live telemetry and a host shell daemon with zero public SSH ports.</desc>
+                                        <rect x="1" y="1" width="518" height="298" fill="var(--bg)" stroke="none"/>
+                                        <text x="24" y="30" fill="var(--muted)" font-family="var(--font-mono)" font-size="11" letter-spacing="0.06em">PRIVATE MESH TOPOLOGY</text>
+                                        <text x="496" y="30" fill="var(--muted)" font-family="var(--font-mono)" font-size="11" text-anchor="end">ZERO PUBLIC SSH</text>
+
+                                        <rect x="24" y="56" width="176" height="178" fill="none" stroke="var(--ink)" stroke-width="1"/>
+                                        <text x="38" y="80" fill="var(--ink)" font-family="var(--font-mono)" font-size="11">ANDROID DECK</text>
+                                        <line x1="24" y1="90" x2="200" y2="90" stroke="var(--line)" stroke-width="1"/>
+
+                                        <rect x="38" y="104" width="148" height="44" fill="none" stroke="var(--line)" stroke-width="1"/>
+                                        <text x="48" y="123" fill="var(--ink)" font-family="var(--font-mono)" font-size="11">XTERM-256COLOR</text>
+                                        <text x="48" y="139" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">interactive PTY bay</text>
+
+                                        <rect x="38" y="158" width="148" height="44" fill="none" stroke="var(--accent)" stroke-width="1"/>
+                                        <text x="48" y="177" fill="var(--accent)" font-family="var(--font-mono)" font-size="11">ANDROID KEYSTORE</text>
+                                        <text x="48" y="193" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">isolated key vault</text>
+
+                                        <text x="38" y="222" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">Flutter / Dart client</text>
+
+                                        <text x="260" y="116" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" text-anchor="middle">WIREGUARD</text>
+                                        <line x1="204" y1="130" x2="316" y2="130" stroke="var(--accent)" stroke-width="1.25"/>
+                                        <polyline points="310,126 316,130 310,134" fill="none" stroke="var(--accent)" stroke-width="1.25"/>
+                                        <line x1="204" y1="160" x2="316" y2="160" stroke="var(--accent)" stroke-width="1.25"/>
+                                        <polyline points="210,156 204,160 210,164" fill="none" stroke="var(--accent)" stroke-width="1.25"/>
+                                        <text x="260" y="180" fill="var(--muted)" font-family="var(--font-mono)" font-size="10" text-anchor="middle">Tailscale Mesh</text>
+
+                                        <rect x="320" y="56" width="176" height="178" fill="none" stroke="var(--ink)" stroke-width="1"/>
+                                        <text x="334" y="80" fill="var(--ink)" font-family="var(--font-mono)" font-size="11">PERSONAL HOST</text>
+                                        <line x1="320" y1="90" x2="496" y2="90" stroke="var(--line)" stroke-width="1"/>
+
+                                        <rect x="334" y="104" width="148" height="44" fill="none" stroke="var(--line)" stroke-width="1"/>
+                                        <text x="344" y="123" fill="var(--ink)" font-family="var(--font-mono)" font-size="11">LIVE TELEMETRY</text>
+                                        <text x="344" y="139" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">CPU, RAM, processes</text>
+
+                                        <rect x="334" y="158" width="148" height="44" fill="none" stroke="var(--line)" stroke-width="1"/>
+                                        <text x="344" y="177" fill="var(--ink)" font-family="var(--font-mono)" font-size="11">HOST SHELL</text>
+                                        <text x="344" y="193" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">daemon + PTY stream</text>
+
+                                        <text x="334" y="222" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">Linux / macOS / Win</text>
+
+                                        <line x1="24" y1="254" x2="496" y2="254" stroke="var(--line)" stroke-width="1"/>
+                                        <text x="24" y="274" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">PEER-TO-PEER ENCRYPTED CONTROL OVER PRIVATE WIREGUARD TUNNEL</text>
+                                    </svg>
+                                </div>
+
+                                <!-- Simplified Vertical Architecture View for Mobile (<600px) -->
+                                <ol class="mobile-arch-flow" aria-label="LapDeck mesh architecture flow">
+                                    <li class="arch-node">
+                                        <span class="arch-node-title">Android Deck (Flutter / Dart)</span>
+                                        <span class="arch-node-meta">xterm-256color PTY bay &middot; Android Keystore vault</span>
+                                    </li>
+                                    <li class="arch-node is-accent">
+                                        <span class="arch-node-title">WireGuard / Tailscale Mesh</span>
+                                        <span class="arch-node-meta">Bidirectional encrypted tunnel &middot; zero public SSH</span>
+                                    </li>
+                                    <li class="arch-node">
+                                        <span class="arch-node-title">Personal Host (Linux / macOS / Win)</span>
+                                        <span class="arch-node-meta">Live CPU, RAM, process telemetry &middot; host PTY daemon</span>
+                                    </li>
+                                </ol>
+                            </figure>
+                        </div>
+                    </article>
+
+                    <!-- Flagship 2: Daily News Podcast Pipeline -->
+                    <article class="flagship-row" data-project-id="daily-new-podcast" data-stack="Python,FastAPI,FFmpeg,SQLite,Railway,Podbean API">
+                        <div class="flagship-copy">
+                            <div class="flagship-meta">
+                                <span class="flagship-kind">Automation / Audio Pipeline</span>
+                                <span class="flagship-year">Live Demo</span>
+                            </div>
+                            <h3 class="flagship-title">Daily News Podcast Pipeline</h3>
+                            <p class="flagship-summary">
+                                An autonomous morning briefing pipeline powered by Google NotebookLM, FFmpeg, and Podbean that tracks developing stories across consecutive episodes.
+                            </p>
+                            <p class="flagship-detail">
+                                Built to generate and publish concise daily audio without manual editing or managed database overhead. Story-arc continuity lives in SQLite, audio normalization runs through FFmpeg, and a FastAPI control plane coordinates Railway runs with automatic failover to a local machine.
+                            </p>
+                            <p class="flagship-stack">Python &middot; FastAPI &middot; FFmpeg &middot; SQLite &middot; Railway &middot; Podbean API</p>
+                            <div class="flagship-links">
+                                <a href="https://github.com/mochiron-desu/daily-new-podcast" target="_blank" rel="noopener noreferrer" class="ext-link">Source on GitHub<span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+                                <a href="https://mochiron-desu.github.io/daily-new-podcast/" target="_blank" rel="noopener noreferrer" class="ext-link">View Live Feed<span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+                            </div>
+                        </div>
+
+                        <div class="flagship-media" data-project-media="daily-new-podcast">
+                            <figure id="media-podcast-arch" class="specimen-frame media-panel" data-media-panel="architecture">
+                                <div class="arch-svg-wrap">
+                                    <svg id="specimen-daily-podcast" viewBox="0 0 520 300" width="520" height="300" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title-specimen-podcast desc-specimen-podcast">
+                                        <title id="title-specimen-podcast">Daily News Podcast Pipeline architecture and failover schematic</title>
+                                        <desc id="desc-specimen-podcast">Four-stage daily briefing pipeline flowing from news feed sources through SQLite story-arc memory, NotebookLM dialogue generation, and FFmpeg plus Podbean RSS publishing, coordinated by a FastAPI control plane with Railway to local failover.</desc>
+                                        <rect x="1" y="1" width="518" height="298" fill="var(--bg)" stroke="none"/>
+                                        <text x="24" y="30" fill="var(--muted)" font-family="var(--font-mono)" font-size="11" letter-spacing="0.06em">AUTONOMOUS BRIEFING PIPELINE</text>
+                                        <text x="496" y="30" fill="var(--muted)" font-family="var(--font-mono)" font-size="11" text-anchor="end">DAILY RUN</text>
+
+                                        <g font-family="var(--font-mono)" text-anchor="middle">
+                                            <rect x="24" y="72" width="96" height="60" fill="none" stroke="var(--line)" stroke-width="1"/>
+                                            <text x="72" y="98" fill="var(--ink)" font-size="11">SOURCES</text>
+                                            <text x="72" y="116" fill="var(--muted)" font-size="10">news feeds</text>
+
+                                            <line x1="120" y1="102" x2="140" y2="102" stroke="var(--ink)" stroke-width="1"/>
+                                            <polyline points="135,98 140,102 135,106" fill="none" stroke="var(--ink)" stroke-width="1"/>
+
+                                            <rect x="140" y="72" width="104" height="60" fill="none" stroke="var(--accent)" stroke-width="1.25"/>
+                                            <text x="192" y="98" fill="var(--accent)" font-size="11">SQLITE ARC</text>
+                                            <text x="192" y="116" fill="var(--muted)" font-size="10">story memory</text>
+
+                                            <line x1="244" y1="102" x2="264" y2="102" stroke="var(--ink)" stroke-width="1"/>
+                                            <polyline points="259,98 264,102 259,106" fill="none" stroke="var(--ink)" stroke-width="1"/>
+
+                                            <rect x="264" y="72" width="104" height="60" fill="none" stroke="var(--line)" stroke-width="1"/>
+                                            <text x="316" y="98" fill="var(--ink)" font-size="11">NOTEBOOKLM</text>
+                                            <text x="316" y="116" fill="var(--muted)" font-size="10">dialogue gen</text>
+
+                                            <line x1="368" y1="102" x2="388" y2="102" stroke="var(--ink)" stroke-width="1"/>
+                                            <polyline points="383,98 388,102 383,106" fill="none" stroke="var(--ink)" stroke-width="1"/>
+
+                                            <rect x="388" y="72" width="108" height="60" fill="none" stroke="var(--line)" stroke-width="1"/>
+                                            <text x="442" y="98" fill="var(--ink)" font-size="11">FFMPEG + RSS</text>
+                                            <text x="442" y="116" fill="var(--muted)" font-size="10">Podbean pub</text>
+                                        </g>
+
+                                        <line x1="192" y1="132" x2="192" y2="176" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+                                        <line x1="316" y1="132" x2="316" y2="176" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+                                        <line x1="442" y1="132" x2="442" y2="176" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+
+                                        <rect x="24" y="176" width="308" height="54" fill="none" stroke="var(--ink)" stroke-width="1"/>
+                                        <text x="38" y="199" fill="var(--ink)" font-family="var(--font-mono)" font-size="11">FASTAPI CONTROL PLANE</text>
+                                        <text x="38" y="217" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">triggers, run logs, arc inspection</text>
+
+                                        <line x1="332" y1="203" x2="354" y2="203" stroke="var(--accent)" stroke-width="1.25"/>
+                                        <polyline points="349,199 354,203 349,207" fill="none" stroke="var(--accent)" stroke-width="1.25"/>
+
+                                        <rect x="354" y="176" width="142" height="54" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 3"/>
+                                        <text x="425" y="199" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" text-anchor="middle">FAILOVER RUNNER</text>
+                                        <text x="425" y="217" fill="var(--muted)" font-family="var(--font-mono)" font-size="10" text-anchor="middle">Railway &lt;-&gt; Local</text>
+
+                                        <line x1="24" y1="254" x2="496" y2="254" stroke="var(--line)" stroke-width="1"/>
+                                        <text x="24" y="274" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">CONTINUITY ACROSS EPISODES WITH ZERO MANAGED CLOUD DATABASE</text>
+                                    </svg>
+                                </div>
+
+                                <!-- Simplified Vertical Architecture View for Mobile (<600px) -->
+                                <ol class="mobile-arch-flow" aria-label="Daily News Podcast Pipeline flow">
+                                    <li class="arch-node">
+                                        <span class="arch-node-title">1. Sources &rarr; SQLite Story Arc</span>
+                                        <span class="arch-node-meta">News feeds ingested with multi-day narrative memory</span>
+                                    </li>
+                                    <li class="arch-node">
+                                        <span class="arch-node-title">2. NotebookLM &rarr; FFmpeg + Podbean</span>
+                                        <span class="arch-node-meta">Dialogue generation, audio normalization, RSS publish</span>
+                                    </li>
+                                    <li class="arch-node is-accent">
+                                        <span class="arch-node-title">3. FastAPI Control Plane &amp; Failover</span>
+                                        <span class="arch-node-meta">Railway primary runner with automatic local fallback</span>
+                                    </li>
+                                </ol>
+                            </figure>
+                        </div>
+                    </article>
+
+                    <!-- Flagship 3: Remorse Chess -->
+                    <article class="flagship-row" data-project-id="remorse-chess" data-stack="JavaScript,HTML5,CSS3,Custom Game Engine">
+                        <div class="flagship-copy">
+                            <div class="flagship-meta">
+                                <span class="flagship-kind">Creative Web / Game Engine</span>
+                                <span class="flagship-year">Live Demo</span>
+                            </div>
+                            <h3 class="flagship-title">Remorse Chess</h3>
+                            <p class="flagship-summary">
+                                An interactive editorial implementation of Remorse Chess, an orthodox variant where every piece rolls a six-sided die on its first capture and carries a lasting psychological state.
+                            </p>
+                            <p class="flagship-detail">
+                                Pieces become Devastated, Guilt-Ridden, Unaffected, or Psychopath based on the roll, reshaping legal moves across the board while Bishops remain able to grant absolution to adjacent allies. Built in pure vanilla JavaScript with an AI opponent and zero framework overhead.
+                            </p>
+                            <p class="flagship-stack">JavaScript &middot; HTML5 &middot; CSS3 &middot; Custom Game Engine</p>
+                            <div class="flagship-links">
+                                <a href="https://github.com/mochiron-desu/remorse-chess" target="_blank" rel="noopener noreferrer" class="ext-link">Source on GitHub<span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+                                <a href="https://mochiron-desu.github.io/remorse-chess/" target="_blank" rel="noopener noreferrer" class="ext-link">Play Live Demo<span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+                            </div>
+                        </div>
+
+                        <div class="flagship-media" data-project-media="remorse-chess">
+                            <div class="media-toggle-bar" role="group" aria-label="Remorse Chess visual view">
+                                <button type="button" class="media-toggle-btn is-active" data-view-target="preview" aria-pressed="true" aria-controls="media-remorse-preview">Preview</button>
+                                <button type="button" class="media-toggle-btn" data-view-target="architecture" aria-pressed="false" aria-controls="media-remorse-arch">Architecture</button>
+                            </div>
+
+                            <!-- Preview View (Default) -->
+                            <figure id="media-remorse-preview" class="specimen-frame media-panel" data-media-panel="preview">
+                                <img
+                                    src="https://mochiron-desu.github.io/remorse-chess/assets/screenshots/tactical-study.png"
+                                    alt="Remorse Chess playable board showing a White Bishop positioned to absolve a Devastated Knight on d4 alongside the piece roster and psychological state indicators"
+                                    width="1400"
+                                    height="757"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="media-asset"
+                                >
+                                <figcaption class="media-caption">Remorse Chess live board UI: tactical study showing a Devastated Knight awaiting Bishop absolution.</figcaption>
+                            </figure>
+
+                            <!-- Architecture View (Secondary) -->
+                            <figure id="media-remorse-arch" class="specimen-frame media-panel" data-media-panel="architecture" hidden>
+                                <div class="arch-svg-wrap">
+                                    <svg id="specimen-remorse-chess" viewBox="0 0 520 300" width="520" height="300" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title-specimen-remorse desc-specimen-remorse">
+                                        <title id="title-specimen-remorse">Remorse Chess board fragment and D6 capture state diagram</title>
+                                        <desc id="desc-specimen-remorse">Diagram showing a chess capture triggering a six-sided die roll that assigns one of four states: 1 Devastated (no capture), 2 to 3 Guilt-Ridden (retreat only), 4 to 5 Unaffected (orthodox), or 6 Psychopath (must capture), with an adjacent Bishop able to clear the state via absolution.</desc>
+                                        <rect x="1" y="1" width="518" height="298" fill="var(--bg)" stroke="none"/>
+                                        <text x="24" y="30" fill="var(--muted)" font-family="var(--font-mono)" font-size="11" letter-spacing="0.06em">CHESS VARIANT ENGINE</text>
+                                        <text x="496" y="30" fill="var(--muted)" font-family="var(--font-mono)" font-size="11" text-anchor="end">FIRST CAPTURE -&gt; D6</text>
+
+                                        <g stroke="var(--line)" stroke-width="1">
+                                            <rect x="24" y="48" width="176" height="176" fill="none" stroke="var(--ink)" stroke-width="1"/>
+                                            <rect x="68" y="48" width="44" height="44" fill="var(--line)"/>
+                                            <rect x="156" y="48" width="44" height="44" fill="var(--line)"/>
+                                            <rect x="24" y="92" width="44" height="44" fill="var(--line)"/>
+                                            <rect x="112" y="92" width="44" height="44" fill="var(--line)"/>
+                                            <rect x="68" y="136" width="44" height="44" fill="var(--line)"/>
+                                            <rect x="156" y="136" width="44" height="44" fill="var(--line)"/>
+                                            <rect x="24" y="180" width="44" height="44" fill="var(--line)"/>
+                                            <rect x="112" y="180" width="44" height="44" fill="var(--line)"/>
+                                            <line x1="68" y1="48" x2="68" y2="224"/>
+                                            <line x1="112" y1="48" x2="112" y2="224"/>
+                                            <line x1="156" y1="48" x2="156" y2="224"/>
+                                            <line x1="24" y1="92" x2="200" y2="92"/>
+                                            <line x1="24" y1="136" x2="200" y2="136"/>
+                                            <line x1="24" y1="180" x2="200" y2="180"/>
+                                        </g>
+
+                                        <line x1="46" y1="202" x2="130" y2="118" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                                        <circle cx="46" cy="202" r="5" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+                                        <rect x="113" y="93" width="42" height="42" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+                                        <circle cx="134" cy="114" r="6" fill="var(--accent)"/>
+                                        <text x="134" y="152" fill="var(--muted)" font-family="var(--font-mono)" font-size="10" text-anchor="middle">capture</text>
+
+                                        <rect x="157" y="93" width="42" height="42" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 2"/>
+                                        <text x="178" y="118" fill="var(--ink)" font-family="var(--font-mono)" font-size="12" text-anchor="middle">B</text>
+
+                                        <line x1="200" y1="136" x2="254" y2="136" stroke="var(--ink)" stroke-width="1"/>
+                                        <rect x="216" y="122" width="28" height="28" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.25"/>
+                                        <text x="230" y="140" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" text-anchor="middle">D6</text>
+                                        <line x1="254" y1="68" x2="254" y2="218" stroke="var(--line)" stroke-width="1"/>
+                                        <line x1="254" y1="68" x2="274" y2="68" stroke="var(--line)" stroke-width="1"/>
+                                        <line x1="254" y1="118" x2="274" y2="118" stroke="var(--line)" stroke-width="1"/>
+                                        <line x1="254" y1="168" x2="274" y2="168" stroke="var(--line)" stroke-width="1"/>
+                                        <line x1="254" y1="218" x2="274" y2="218" stroke="var(--line)" stroke-width="1"/>
+
+                                        <g font-family="var(--font-mono)">
+                                            <rect x="274" y="48" width="222" height="40" fill="none" stroke="var(--line)" stroke-width="1"/>
+                                            <text x="286" y="72" fill="var(--ink)" font-size="11">1  DEVASTATED</text>
+                                            <text x="484" y="72" fill="var(--muted)" font-size="10" text-anchor="end">no capture</text>
+
+                                            <rect x="274" y="98" width="222" height="40" fill="none" stroke="var(--line)" stroke-width="1"/>
+                                            <text x="286" y="122" fill="var(--ink)" font-size="11">2-3 GUILT-RIDDEN</text>
+                                            <text x="484" y="122" fill="var(--muted)" font-size="10" text-anchor="end">retreat only</text>
+
+                                            <rect x="274" y="148" width="222" height="40" fill="none" stroke="var(--line)" stroke-width="1"/>
+                                            <text x="286" y="172" fill="var(--ink)" font-size="11">4-5 UNAFFECTED</text>
+                                            <text x="484" y="172" fill="var(--muted)" font-size="10" text-anchor="end">orthodox</text>
+
+                                            <rect x="274" y="198" width="222" height="40" fill="none" stroke="var(--accent)" stroke-width="1.25"/>
+                                            <text x="286" y="222" fill="var(--accent)" font-size="11">6  PSYCHOPATH</text>
+                                            <text x="484" y="222" fill="var(--accent)" font-size="10" text-anchor="end">must capture</text>
+                                        </g>
+
+                                        <line x1="24" y1="254" x2="496" y2="254" stroke="var(--line)" stroke-width="1"/>
+                                        <text x="24" y="274" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">BISHOP ABSOLUTION: ADJACENT BISHOP CLEARS PSYCHOLOGICAL STATE</text>
+                                    </svg>
+                                </div>
+
+                                <!-- Simplified Vertical Architecture View for Mobile (<600px) -->
+                                <ol class="mobile-arch-flow" aria-label="Remorse Chess D6 state rules">
+                                    <li class="arch-node">
+                                        <span class="arch-node-title">First Capture &rarr; Roll D6</span>
+                                        <span class="arch-node-meta">1: Devastated (no capture) &middot; 2&ndash;3: Guilt-Ridden (retreat only)</span>
+                                    </li>
+                                    <li class="arch-node is-accent">
+                                        <span class="arch-node-title">4&ndash;5: Unaffected &middot; 6: Psychopath</span>
+                                        <span class="arch-node-meta">Unaffected stays orthodox; Psychopath must capture when able</span>
+                                    </li>
+                                    <li class="arch-node">
+                                        <span class="arch-node-title">Bishop Absolution</span>
+                                        <span class="arch-node-meta">Adjacent friendly Bishop clears a piece's psychological state</span>
+                                    </li>
+                                </ol>
+                            </figure>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Remaining 6 Projects: Interactive Hairline Index -->
+        <section id="project-index" class="content-section" aria-labelledby="project-index-heading">
+            <div class="container">
+                <header class="section-head">
+                    <h2 id="project-index-heading" class="section-title">Project Index</h2>
+                    <p class="section-lead">Bots, daemons, terminal tools, and internal utilities. Select any row to read architecture notes inline.</p>
+                </header>
+
+                <div id="project-index-list" class="project-index-list" aria-live="polite">
+                    <!-- Populated dynamically from data.json by script.js -->
+                </div>
+
+                <noscript>
+                    <ul class="noscript-list">
+                        <li><strong>Discord Community Utility Bot</strong> - TypeScript, Node.js, Discord.js v14, SQLite (<a href="https://github.com/mochiron-desu/discord-community-bot" target="_blank" rel="noopener noreferrer">GitHub</a>)</li>
+                        <li><strong>lap-dog</strong> - Cross-platform Go security daemon with Telegram alerts (<a href="https://github.com/mochiron-desu/lap-dog" target="_blank" rel="noopener noreferrer">GitHub</a>)</li>
+                        <li><strong>pomo-cli</strong> - Terminal UI Pomodoro timer built with Node.js and Ink (<a href="https://github.com/mochiron-desu/pomo-cli" target="_blank" rel="noopener noreferrer">GitHub</a>)</li>
+                        <li><strong>VideoMotionExtractor</strong> - Frame-difference motion extraction in Python and OpenCV (<a href="https://github.com/mochiron-desu/VideoMotionExtractor" target="_blank" rel="noopener noreferrer">GitHub</a>)</li>
+                        <li><strong>Telegram Antigravity Connector</strong> - Private AsyncIO and SQLite agent bridge (architecture showcase)</li>
+                        <li><strong>Azure ADF Telemetry Sampler</strong> - Private Python profiling CLI for PostgreSQL read clusters (architecture showcase)</li>
+                    </ul>
+                </noscript>
+            </div>
+        </section>
+
+        <!-- Work Experience: Company-Grouped Hairline Ledger with Accessible Tabs -->
+        <section id="experience" class="content-section" aria-labelledby="experience-heading">
+            <div class="container">
+                <header class="section-head section-head-split">
+                    <div>
+                        <h2 id="experience-heading" class="section-title">Experience</h2>
+                        <p class="section-lead">Production systems across video telematics, federated APIs, ETL pipelines, and internships.</p>
+                    </div>
+
+                    <div id="experience-filters" class="experience-filters" role="tablist" aria-label="Filter work experience">
+                        <button type="button" id="tab-exp-all" class="filter-link is-active" role="tab" data-category="all" aria-selected="true" aria-controls="experience-ledger" tabindex="0">All</button>
+                        <button type="button" id="tab-exp-taabi" class="filter-link" role="tab" data-category="taabi" aria-selected="false" aria-controls="experience-ledger" tabindex="-1">Taabi</button>
+                        <button type="button" id="tab-exp-internship" class="filter-link" role="tab" data-category="internship" aria-selected="false" aria-controls="experience-ledger" tabindex="-1">Internships</button>
+                    </div>
+                </header>
+
+                <div id="experience-ledger" class="experience-ledger" role="tabpanel" aria-labelledby="tab-exp-all" aria-live="polite">
+                    <!-- Populated dynamically from data.json by script.js -->
+                </div>
+
+                <noscript>
+                    <ul class="noscript-list">
+                        <li><strong>Taabi Mobility Limited</strong> - Full Stack Developer (July 2025 &ndash; Present, Bengaluru); Graduate Engineer Trainee (July 2024 &ndash; June 2025, Bengaluru)</li>
+                        <li><strong>Reliance Industries Limited</strong> - Database Engineer Intern (June 2023 &ndash; July 2023, Jamnagar); Software Development Intern (June 2022 &ndash; Aug 2022, Jamnagar)</li>
+                    </ul>
+                </noscript>
+            </div>
+        </section>
+
+        <!-- About, Off the Clock, Recognition & Spoken Languages -->
+        <section id="about" class="content-section" aria-labelledby="about-heading">
+            <div class="container">
+                <header class="section-head">
+                    <h2 id="about-heading" class="section-title">About</h2>
+                </header>
+
+                <div id="about-narrative" class="about-narrative">
+                    <p>
+                        I studied Computer Science and Engineering at Amrita Vishwa Vidyapeetham and spent my early summers interning at Reliance Industries in Jamnagar, tuning relational schemas and writing internal Express APIs. Moving to Bengaluru for Taabi Mobility brought me face to face with production telemetry at real scale: federated GraphQL subgraphs, 42M+ Video Telematics records on PostgreSQL read replicas, Azure Data Factory batch jobs, and payment flows where every webhook has to be idempotent.
+                    </p>
+                    <p>
+                        Outside work, my curiosity runs in two directions that feel closer than they look: small, opinionated utilities (Go security watchdogs, Ink terminal timers, private mesh terminals) and music. Guitar harmony and distributed systems ask the same question in different dialects: what is the simplest structure that stays honest under <span class="footnote-anchor">tension?<sup><a id="ref-3" href="#note-3" class="footnote-ref" aria-label="Footnote 3">[3]</a></sup></span>
+                    </p>
+                </div>
+
+                <!-- Off the clock: Compact Editorial Music & Personal Interests Block -->
+                <aside class="off-the-clock" aria-labelledby="off-the-clock-heading">
+                    <div class="off-the-clock-head">
+                        <h3 id="off-the-clock-heading" class="credentials-heading">Off the clock</h3>
+                    </div>
+                    <div class="off-the-clock-body">
+                        <p>
+                            After midnight, the keyboard usually trades places with a guitar. I spend quiet hours working through chord voicings, short acoustic sketches, and late-night listening sessions.
+                        </p>
+                    </div>
+                </aside>
+
+                <div class="credentials-columns">
+                    <div id="credentials" class="credentials-block">
+                        <!-- Populated dynamically from data.json by script.js -->
+                        <noscript>
+                            <h3>Recognition &amp; Education</h3>
+                            <p><strong>Employee of the Quarter &amp; Rising Star Award</strong>, Taabi Mobility Limited. Google Cloud Skill Badges: Baseline: Infrastructure; Google Cloud Computing Foundations; Build and Secure Networks in Google Cloud. Amrita Vishwa Vidyapeetham, BTech CSE (Sept 2020 &ndash; Sept 2024).</p>
+                        </noscript>
+                    </div>
+
+                    <div id="languages-list" class="languages-block">
+                        <!-- Populated dynamically from data.json by script.js -->
+                        <noscript>
+                            <h3>Spoken Languages</h3>
+                            <p>Malayalam (Native / bilingual), English (Full professional), Hindi (Professional working), Japanese (Elementary).</p>
+                        </noscript>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Working Stack -->
+        <section id="stack" class="content-section" aria-labelledby="stack-heading">
+            <div class="container">
+                <header class="section-head section-head-split">
+                    <div>
+                        <h2 id="stack-heading" class="section-title">Working Stack</h2>
+                        <p class="section-lead">Select any technology below to highlight matching projects and roles across the portfolio.</p>
+                    </div>
+
+                    <div class="stack-status-bar">
+                        <span id="stack-status" class="stack-status" role="status" aria-live="polite"></span>
+                        <button type="button" id="stack-jump-btn" class="stack-action-btn" hidden>Jump to first match</button>
+                        <button type="button" id="stack-clear-btn" class="stack-clear-btn" hidden>Clear filter</button>
+                    </div>
+                </header>
+
+                <div id="stack-tokens" class="stack-tokens">
+                    <!-- Populated dynamically from data.json by script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="content-section" aria-labelledby="contact-heading">
+            <div class="container contact-layout">
+                <div class="contact-lead">
+                    <h2 id="contact-heading" class="section-title">Contact</h2>
+                    <p class="contact-note">
+                        Always glad to talk about backend architecture, data-intensive systems, developer tooling, or thoughtful engineering roles.
+                    </p>
+                </div>
+
+                <div class="contact-channels">
+                    <div class="contact-email-row">
+                        <a id="contact-email-link" href="mailto:suraj2003.work@gmail.com" class="contact-primary-link">suraj2003.work@gmail.com</a>
+                        <button type="button" id="copy-email-btn" class="copy-email-btn">Copy email</button>
+                        <span id="copy-email-status" class="copy-email-status" role="status" aria-live="polite"></span>
+                    </div>
+
+                    <ul class="contact-profiles">
+                        <li>
+                            <span class="profile-label">GitHub</span>
+                            <a id="contact-github-link" href="https://github.com/mochiron-desu" target="_blank" rel="noopener noreferrer" class="ext-link">github.com/mochiron-desu<span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+                        </li>
+                        <li>
+                            <span class="profile-label">LinkedIn</span>
+                            <a id="contact-linkedin-link" href="https://www.linkedin.com/in/suraj2003s" target="_blank" rel="noopener noreferrer" class="ext-link">linkedin.com/in/suraj2003s<span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+                        </li>
+                        <li>
+                            <span class="profile-label">Resume</span>
+                            <a id="contact-resume-link" href="assets/Suraj_S_Resume.pdf" target="_blank" rel="noopener noreferrer" class="ext-link">Resume / CV (PDF)<span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footnotes / Marginalia Notes -->
+        <section id="notes" class="content-section notes-section" aria-labelledby="notes-heading">
+            <div class="container">
+                <h2 id="notes-heading" class="notes-heading">Notes</h2>
+                <ol class="notes-list">
+                    <li id="note-1" class="note-item">
+                        <span class="note-num" aria-hidden="true">[1]</span>
+                        <p>
+                            <em>Mochiron desu</em> (<span lang="ja">もちろんです</span>) means "of course" in Japanese. I chose it years ago because the best engineering conversations feel calm and unhurried: look at the problem honestly, check the invariants, and answer with quiet certainty.
+                            <a href="#ref-1" class="footnote-backlink" aria-label="Back to reference 1">&#8617;</a>
+                        </p>
+                    </li>
+                    <li id="note-2" class="note-item">
+                        <span class="note-num" aria-hidden="true">[2]</span>
+                        <p>
+                            Production teaches patience: forty-two million telemetry rows will humble any clever shortcut. Weekend projects give that rigor room to play, whether that means teaching a bishop to forgive a knight or wrapping an interactive terminal inside a pocket mesh network.
+                            <a href="#ref-2" class="footnote-backlink" aria-label="Back to reference 2">&#8617;</a>
+                        </p>
+                    </li>
+                    <li id="note-3" class="note-item">
+                        <span class="note-num" aria-hidden="true">[3]</span>
+                        <p>
+                            Most of my side projects begin around 11:30 PM with a cup of tea and a half-formed annoyance. If something wakes me up curious enough to trace a packet or test a voicing on six strings, I usually end up writing code for it before sleep.
+                            <a href="#ref-3" class="footnote-backlink" aria-label="Back to reference 3">&#8617;</a>
+                        </p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sticky Mini Filter Bar (shown only when a Working Stack filter is active) -->
+    <div id="sticky-stack-bar" class="sticky-stack-bar" role="region" aria-label="Active technology filter" hidden>
+        <div class="container sticky-stack-inner">
+            <span id="sticky-stack-summary" class="sticky-stack-summary"></span>
+            <div class="sticky-stack-actions">
+                <button type="button" id="sticky-stack-jump" class="stack-action-btn">Jump to first match</button>
+                <button type="button" id="sticky-stack-clear" class="stack-clear-btn">Clear</button>
+            </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <footer id="colophon" class="site-footer">
+        <div class="container footer-inner">
+            <p class="colophon-note">
+                Suraj S (<span class="mono">@mochiron-desu</span>, <span lang="ja">もちろんです</span>). Written quietly in Bengaluru.
+            </p>
+            <a href="#site-header" class="back-to-top">Back to top</a>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
 </body>
 </html>

@@ -1,127 +1,422 @@
 {
+  "meta": {
+    "title": "Suraj S (@mochiron-desu) - Full Stack Developer",
+    "description": "Nocturnal editorial notebook and portfolio of Suraj S (@mochiron-desu), Full Stack Developer in Bengaluru building Node.js and Apollo GraphQL microservices, Azure data pipelines, CLI tools, bots, and creative web builds.",
+    "url": "TODO_PRODUCTION_URL"
+  },
   "basics": {
     "name": "Suraj S",
-    "role": "Fullstack Developer @ TAABI",
+    "handle": "@mochiron-desu",
+    "japaneseNote": "もちろんです",
+    "japaneseMeaning": "\"Of course\" in Japanese",
+    "role": "Full Stack Developer",
+    "location": "Bengaluru, India",
     "email": "suraj2003.work@gmail.com",
-    "linkedin": "https://www.linkedin.com/in/suraj2003s",
     "github": "https://github.com/mochiron-desu",
-    "about": "Full-stack developer at Taabi Mobility, where I've spent the last two years building backend systems for a vehicle telematics platform — covering video telematics, fleet safety, payment services, and driver monitoring. I work mostly on the backend: Node.js/GraphQL microservices, PostgreSQL/TimescaleDB for time-series-heavy fleet data, Redis, and Kafka, with a focus on data pipelines, alerting systems, and dashboards that fleet safety teams rely on daily. Recognized as Employee of the Quarter for my work there. I bring the same full-stack range from earlier stints in database engineering and software engineering, and enjoy collaborative environments that reward curiosity and ownership."
+    "linkedin": "https://www.linkedin.com/in/suraj2003s",
+    "resumeUrl": "assets/Suraj_S_Resume.pdf"
   },
+  "projects": [
+    {
+      "id": "lap-deck",
+      "title": "LapDeck",
+      "category": "bots-cli",
+      "visibility": "open-source",
+      "flagship": true,
+      "summary": "High-density Android remote host manager and tactical control deck communicating over encrypted WireGuard (Tailscale) mesh networking.",
+      "details": "Designed to monitor and control personal development machines cleanly from an Android phone over an encrypted WireGuard mesh. Combines live host telemetry, process inspection, and an embedded xterm-256color PTY terminal bay with Android Keystore credential protection.",
+      "architectureNotes": [
+        "Encrypted WireGuard mesh transport keeps remote host management private without exposing public SSH ports.",
+        "Embedded xterm-256color PTY bay supports full interactive terminal sessions alongside structured host telemetry.",
+        "Sensitive pairing secrets and keys are isolated inside Android Keystore."
+      ],
+      "stack": [
+        "Dart",
+        "Flutter",
+        "WireGuard Mesh",
+        "PTY Terminal",
+        "Android Keystore"
+      ],
+      "links": {
+        "github": "https://github.com/mochiron-desu/lap-deck"
+      }
+    },
+    {
+      "id": "daily-new-podcast",
+      "title": "Daily News Podcast Pipeline",
+      "category": "automation",
+      "visibility": "live-demo",
+      "flagship": true,
+      "summary": "Autonomous daily morning news briefing pipeline powered by Google NotebookLM, FFmpeg, and Podbean with stateful story-arc continuity across episodes.",
+      "details": "An end-to-end automated podcast generation and publishing system built to produce concise daily news briefings without manual editing or managed cloud database costs. Exposes FastAPI service endpoints, runs on Railway with local machine failover, and tracks multi-day developing stories in SQLite.",
+      "architectureNotes": [
+        "Stateful story-arc memory stored in SQLite preserves context and narrative continuity across consecutive daily briefings.",
+        "Audio post-processing pipeline stitches and normalizes output via FFmpeg before automated Podbean episode publishing.",
+        "FastAPI control plane with Railway cloud execution and automated local machine failover keeps daily runs resilient."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "FFmpeg",
+        "SQLite",
+        "Railway",
+        "Podbean API"
+      ],
+      "links": {
+        "github": "https://github.com/mochiron-desu/daily-new-podcast",
+        "demo": "https://mochiron-desu.github.io/daily-new-podcast/"
+      }
+    },
+    {
+      "id": "remorse-chess",
+      "title": "Remorse Chess",
+      "category": "creative-web",
+      "visibility": "live-demo",
+      "flagship": true,
+      "summary": "Interactive editorial web implementation of Remorse Chess, an orthodox chess variant where pieces roll a D6 on their first capture to gain permanent psychological states.",
+      "details": "A full browser-playable implementation of the Remorse Chess variant with a custom rules engine and AI opponent. Every piece that makes its first capture rolls a six-sided die to become Devastated, Guilt-Ridden, Unaffected, or Psychopath, reshaping movement constraints while Bishops can perform absolution.",
+      "architectureNotes": [
+        "Pure client-side custom chess engine enforces orthodox legality alongside psychological state modifiers and Bishop absolution.",
+        "Editorial board UI renders piece states, dice outcomes, move history, and rule references cleanly across desktop and mobile.",
+        "Built with zero external framework overhead using vanilla JavaScript, HTML5, and CSS3."
+      ],
+      "stack": [
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Custom Game Engine"
+      ],
+      "links": {
+        "github": "https://github.com/mochiron-desu/remorse-chess",
+        "demo": "https://mochiron-desu.github.io/remorse-chess/"
+      }
+    },
+    {
+      "id": "discord-community-bot",
+      "title": "Discord Community Utility Bot",
+      "category": "bots-cli",
+      "visibility": "open-source",
+      "flagship": false,
+      "summary": "Multi-guild Discord community management bot featuring support ticket panels, Markdown transcript archiving, self-assignable role panels, and activity logging.",
+      "details": "Built in TypeScript on Discord.js v14 for clean multi-server community operations. Admins can deploy interactive ticket and role panels, archive closed support conversations into readable Markdown transcripts, track server health stats, and isolate per-guild configuration in SQLite.",
+      "architectureNotes": [
+        "Guild-scoped configuration and ticket state persisted in SQLite for zero-dependency deployment.",
+        "Automated Markdown transcript generator captures ticket discussions, timestamps, and participant context on close.",
+        "Modular slash-command and interaction handlers cleanly separate ticket workflows, role buttons, and audit logging."
+      ],
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "Discord.js v14",
+        "SQLite"
+      ],
+      "links": {
+        "github": "https://github.com/mochiron-desu/discord-community-bot"
+      }
+    },
+    {
+      "id": "lap-dog",
+      "title": "lap-dog",
+      "category": "bots-cli",
+      "visibility": "open-source",
+      "flagship": false,
+      "summary": "Lightweight, cross-platform background security daemon written in Go that monitors laptop authentication, unlock attempts, remote sessions, and USB insertions.",
+      "details": "A low-footprint security watchdog compiled to a single Go binary for Linux, Windows, and macOS. Watches OS security events in real time and dispatches instant Telegram alerts with remote Away Mode controls when unexpected unlocks, logins, or USB devices occur.",
+      "architectureNotes": [
+        "OS-specific event watchers unify Linux, Windows, and macOS authentication, session, and USB signals behind one Go daemon.",
+        "Asynchronous Telegram Bot API dispatcher delivers real-time security alerts and accepts Away Mode toggle commands.",
+        "Single compiled Go binary minimizes idle CPU and memory footprint for always-on background operation."
+      ],
+      "stack": [
+        "Go",
+        "Telegram Bot API",
+        "OS Security Daemon"
+      ],
+      "links": {
+        "github": "https://github.com/mochiron-desu/lap-dog"
+      }
+    },
+    {
+      "id": "pomo-cli",
+      "title": "pomo-cli",
+      "category": "bots-cli",
+      "visibility": "open-source",
+      "flagship": false,
+      "summary": "Cross-platform Terminal UI Pomodoro, countdown timer, and stopwatch built with Node.js and Ink (React for CLIs) with mouse tracking and ASCII digits.",
+      "details": "A keyboard-and-mouse-friendly focus timer that lives directly in the terminal. Built with TypeScript and Ink, it renders adaptive ASCII block digits that scale cleanly to terminal dimensions, tracks session intervals, and fires native desktop and terminal notifications.",
+      "architectureNotes": [
+        "Ink React reconciliation powers flicker-free terminal rendering with responsive ASCII digit scaling.",
+        "ANSI SGR mouse tracking enables clickable terminal controls alongside single-key keyboard shortcuts.",
+        "Tracks Pomodoro work/break cycles, custom countdowns, and stopwatch intervals with cross-platform notifications."
+      ],
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "Ink",
+        "Terminal UI"
+      ],
+      "links": {
+        "github": "https://github.com/mochiron-desu/pomo-cli"
+      }
+    },
+    {
+      "id": "video-motion-extractor",
+      "title": "VideoMotionExtractor",
+      "category": "creative-web",
+      "visibility": "open-source",
+      "flagship": false,
+      "summary": "Frame-difference video motion extraction tool inspired by Posy that isolates subtle movement over time using buffered frame deltas.",
+      "details": "Inspired by Posy's motion extraction visual technique, this Python utility buffers video frames in memory and blends time-offset inverted frame differences to reveal invisible or subtle motion patterns while static backgrounds cancel out.",
+      "architectureNotes": [
+        "Configurable frame-delay ring buffer lets users tune temporal sensitivity for slow or fast motion.",
+        "Vectorized NumPy and OpenCV frame blending keeps extraction responsive across standard video streams.",
+        "Supports experimenting with different temporal offsets to visualize movement trails cleanly."
+      ],
+      "stack": [
+        "Python",
+        "OpenCV",
+        "NumPy"
+      ],
+      "links": {
+        "github": "https://github.com/mochiron-desu/VideoMotionExtractor"
+      }
+    },
+    {
+      "id": "telegram-antigravity-connector",
+      "title": "Telegram Antigravity Connector",
+      "category": "automation",
+      "visibility": "architecture",
+      "flagship": false,
+      "summary": "Asynchronous Python orchestration bridge integrating Telegram Bot APIs with local autonomous CLI agent runtimes, featuring background execution and stateful persistence.",
+      "details": "Engineered to bring long-running local coding agent workflows into a responsive Telegram chat interface. Uses Python AsyncIO for concurrent command dispatch, proactive status alerts, and SQLite-backed multi-turn conversation persistence across sessions.",
+      "architectureNotes": [
+        "AsyncIO worker loop bridges long-running local agent runtimes with non-blocking Telegram message streaming.",
+        "SQLite persistence maintains multi-turn task state, session routing, and proactive completion alerts.",
+        "Built as a private local orchestration tool (presented here as an architecture showcase without exposing runtime credentials)."
+      ],
+      "stack": [
+        "Python",
+        "AsyncIO",
+        "SQLite",
+        "Telegram Bot API"
+      ],
+      "links": {}
+    },
+    {
+      "id": "azure-adf-telemetry-sampler",
+      "title": "Azure ADF Telemetry Sampler",
+      "category": "backend-data",
+      "visibility": "architecture",
+      "flagship": false,
+      "summary": "Automated Python CLI tooling engineered to sample, benchmark, and profile high-volume telemetry ingestion pipelines across distributed Azure PostgreSQL read clusters.",
+      "details": "Built to inspect ingestion throughput, query latency, and pipeline health across large telematics datasets without impacting primary transactional workloads. Executes read-only sampling and timing profiles against Azure PostgreSQL read replicas.",
+      "architectureNotes": [
+        "Targets distributed read-replica clusters with bounded sampling queries so profiling never contends with production writes.",
+        "Automates throughput and latency benchmarking across Azure Data Factory ingestion windows.",
+        "Maintained as internal data engineering tooling (presented here as an architecture showcase without exposing internal infrastructure)."
+      ],
+      "stack": [
+        "Python",
+        "PostgreSQL",
+        "Azure Cloud",
+        "Data Engineering"
+      ],
+      "links": {}
+    }
+  ],
   "experience": [
     {
-      "title": "Fullstack Developer - Taabi Mobility Limited",
-      "period": "July 2024 - Present",
-      "description": "Backend-leaning full-stack developer on a vehicle telematics platform in Bengaluru, Karnataka, India — building Node.js/GraphQL microservices, alerting and analytics pipelines, and data tooling across video telematics, fleet safety, payments, and driver monitoring. Started as a Graduate Engineer Trainee; recognized as Employee of the Quarter."
+      "id": "taabi-fullstack",
+      "category": "taabi",
+      "company": "Taabi Mobility Limited",
+      "title": "Full Stack Developer",
+      "period": "July 2025 \u2013 Present",
+      "location": "Bengaluru, India",
+      "tags": [
+        "Node.js",
+        "GraphQL Federation",
+        "Azure",
+        "PostgreSQL",
+        "Kubernetes",
+        "Microservices"
+      ],
+      "highlights": [
+        "Architected and developed high-throughput backend microservices using Node.js and Apollo GraphQL (Gateway & Subgraphs), enabling federated data querying across distributed telematics services with 99.9% uptime under peak production concurrency.",
+        "Engineered real-time Video Telematics (VT) analytics and alert validation pipelines, querying and processing over 42M+ live event records across optimized PostgreSQL read-replicas with sub-200ms latency.",
+        "Implemented automated enterprise ETL data pipelines using Azure Data Factory (ADF) and Azure Blob Storage, automating large-scale file generation (CSV/Excel) and ingestion, cutting batch processing runtime by 45%.",
+        "Integrated enterprise Payment Gateway and SAP-connected modules, establishing idempotent webhooks, automated transaction validation, and ledger synchronization to prevent revenue leakage.",
+        "Containerized microservices using Docker and Kubernetes (AKS); authored deployment manifests and integrated CI/CD automation, ensuring zero-downtime rolling releases and self-healing pods."
+      ]
     },
     {
-      "title": "Database Engineer - Reliance Industries Limited",
-      "period": "June 2023 - July 2023 (2 months)",
-      "description": "Maintained and recorded asset information in an efficient database system in Jamnagar, Gujarat, India"
+      "id": "taabi-get",
+      "category": "taabi",
+      "company": "Taabi Mobility Limited",
+      "title": "Graduate Engineer Trainee",
+      "period": "July 2024 \u2013 June 2025",
+      "location": "Bengaluru, India",
+      "tags": [
+        "Node.js",
+        "React",
+        "REST & GraphQL APIs",
+        "Redis",
+        "Spatial GIS"
+      ],
+      "highlights": [
+        "Built scalable features for Admin and Video Telematics portals, including driver safety scoring, risk telemetry, and geofencing workflows utilizing Turf.js and Google Maps Services.",
+        "Designed and optimized high-frequency REST and GraphQL endpoints; implemented distributed caching with Redis, reducing database read load by 35% and accelerating dashboard load times.",
+        "Automated recurring analytics reports for fuel calibration, distance estimation, and asset tracking, eliminating 15+ hours/week of manual data reconciliation across operations teams.",
+        "Resolved 80+ high-severity production defects, collaborating closely with QA and DevOps to streamline releases and maintain high system reliability."
+      ]
     },
     {
-      "title": "Software Engineer - JPMorgan Chase & Co.",
-      "period": "May 2023 - June 2023 (2 months)",
-      "description": "Conducted market research, consumer needs analysis, and data analysis to create client recommendations"
+      "id": "reliance-db-intern",
+      "category": "internship",
+      "company": "Reliance Industries Limited",
+      "title": "Database Engineer Intern",
+      "period": "June 2023 \u2013 July 2023",
+      "location": "Jamnagar, India",
+      "tags": [
+        "SQL",
+        "PostgreSQL",
+        "Database Optimization",
+        "Ingestion Pipelines"
+      ],
+      "highlights": [
+        "Maintained and optimized relational database schemas for enterprise asset tracking, designing B-tree indexes and query plans that accelerated retrieval speeds by 30%.",
+        "Implemented structured data validation routines to record real-time industrial asset telemetry with strict ACID integrity."
+      ]
+    },
+    {
+      "id": "reliance-sde-intern",
+      "category": "internship",
+      "company": "Reliance Industries Limited",
+      "title": "Software Development Intern",
+      "period": "June 2022 \u2013 Aug 2022",
+      "location": "Jamnagar, India",
+      "tags": [
+        "Node.js",
+        "Express",
+        "REST APIs",
+        "Backend Architecture"
+      ],
+      "highlights": [
+        "Developed and deployed modular RESTful APIs using Node.js and Express for internal workflow tracking, establishing standardized middleware for error handling and request validation."
+      ]
     }
   ],
-  "education": [
+  "skillsCategories": [
     {
-      "institution": "Amrita Vishwa Vidyapeetham",
-      "degree": "Bachelor of Technology - BTech, Computer Science",
-      "period": "September 2020 - July 2024"
+      "id": "languages",
+      "label": "Languages",
+      "skills": [
+        "JavaScript (ES6+)",
+        "TypeScript",
+        "Python",
+        "SQL",
+        "C++",
+        "HTML5/CSS3"
+      ]
     },
     {
-      "institution": "Kokilaben Dhirubhai Ambani Reliance Foundation School",
-      "degree": "Class 12",
-      "period": "March 2019 - March 2020"
+      "id": "frameworks",
+      "label": "Frameworks & Runtimes",
+      "skills": [
+        "Node.js",
+        "Express.js",
+        "Apollo GraphQL (Gateway & Subgraph Federation)",
+        "React.js",
+        "Next.js",
+        "FastAPI"
+      ]
     },
     {
-      "institution": "Kokilaben Dhirubhai Ambani Reliance Foundation School",
-      "degree": "Class 10",
-      "period": "March 2017 - March 2018"
+      "id": "databases",
+      "label": "Databases & Caching",
+      "skills": [
+        "PostgreSQL (Reader/Writer Clusters)",
+        "MySQL",
+        "Redis",
+        "MongoDB",
+        "Elasticsearch"
+      ]
+    },
+    {
+      "id": "cloud",
+      "label": "Cloud & DevOps",
+      "skills": [
+        "Azure (Data Factory, Blob Storage, AKS)",
+        "Docker",
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "Git",
+        "Linux/Bash"
+      ]
+    },
+    {
+      "id": "concepts",
+      "label": "Concepts & Architecture",
+      "skills": [
+        "Microservices",
+        "Distributed Systems",
+        "Event-Driven Architecture",
+        "Geospatial Analysis (GIS/Turf)",
+        "RESTful APIs",
+        "LLM Tooling (LangChain, Copilot, Cursor)"
+      ]
     }
   ],
-  "skills": [
-    "Node.js",
-    "GraphQL",
-    "Apollo GraphQL",
-    "PostgreSQL",
-    "TimescaleDB",
-    "MySQL",
-    "Redis",
-    "Kafka",
-    "Azure",
-    "Fullstack Development",
-    "API development",
-    "Python",
-    "React",
-    "Flask",
-    "C++",
-    "JavaScript"
+  "education": {
+    "institution": "Amrita Vishwa Vidyapeetham",
+    "degree": "Bachelor of Technology in Computer Science and Engineering (BTech CSE)",
+    "period": "Sept 2020 \u2013 Sept 2024",
+    "location": "India"
+  },
+  "achievements": [
+    {
+      "type": "award",
+      "title": "Employee of the Quarter & Rising Star Award",
+      "issuer": "Taabi Mobility Limited",
+      "detail": "Honored for stabilizing core payment flows and scaling Video Telematics services."
+    },
+    {
+      "type": "badge",
+      "title": "Baseline: Infrastructure",
+      "issuer": "Google Cloud Skill Badge",
+      "verificationUrl": "TODO_GCP_BADGE_INFRASTRUCTURE_URL",
+      "detail": "Verified cloud infrastructure, networking, and deployment fundamentals."
+    },
+    {
+      "type": "badge",
+      "title": "Google Cloud Computing Foundations",
+      "issuer": "Google Cloud Skill Badge",
+      "verificationUrl": "TODO_GCP_BADGE_FOUNDATIONS_URL",
+      "detail": "Verified core cloud compute, storage, and distributed architecture concepts."
+    },
+    {
+      "type": "badge",
+      "title": "Build and Secure Networks in Google Cloud",
+      "issuer": "Google Cloud Skill Badge",
+      "verificationUrl": "TODO_GCP_BADGE_NETWORKS_URL",
+      "detail": "Verified VPC networking, firewall rules, and secure cloud traffic design."
+    }
   ],
   "languages": [
     {
-      "name": "English",
-      "proficiency": "Full professional proficiency",
-      "level": 4
-    },
-    {
       "name": "Malayalam",
-      "proficiency": "Native or bilingual proficiency",
-      "level": 5
+      "proficiency": "Native / bilingual proficiency"
     },
     {
-      "name": "Japanese",
-      "proficiency": "Elementary proficiency",
-      "level": 1
+      "name": "English",
+      "proficiency": "Full professional proficiency"
     },
     {
       "name": "Hindi",
-      "proficiency": "Professional working proficiency",
-      "level": 3
+      "proficiency": "Professional working proficiency"
+    },
+    {
+      "name": "Japanese",
+      "proficiency": "Elementary proficiency"
     }
-  ],
-  "certifications": [
-    "Foundations of Project Management",
-    "[Google Cloud Skill Badge] Baseline: Infrastructure",
-    "[Google Cloud Skill Badge] Google Cloud Computing Foundations: Infrastructure in Google Cloud",
-    "[Google Cloud Skill Badge] Build and Secure Networks in Google Cloud",
-    "Python (Basics)"
-  ],
-  "projects": [
-    {
-      "title": "Driver Behavior Intelligence Engine",
-      "description": "A Kafka-driven, Redis-backed engine that detects and clusters prolonged unsafe driving behavior across a fleet in near real time. Computes a weighted risk score per driver/vehicle with configurable priority across vehicle, customer, and global levels, persists clusters to PostgreSQL, and exposes results via GraphQL. Includes a live terminal dashboard for monitoring the pipeline.",
-      "stack": ["Node.js", "Kafka", "Redis", "PostgreSQL", "GraphQL"]
-    },
-    {
-      "title": "EV Telematics Analytics Service",
-      "description": "A new Node.js/Apollo GraphQL microservice built to serve analytics for electric vehicle telematics data, extending the platform's existing fleet analytics to EVs.",
-      "stack": ["Node.js", "Apollo GraphQL"]
-    },
-    {
-      "title": "Granular Safety Alerting for ADAS/DMS",
-      "description": "Redesigned a generic 'inactive vehicle' alert into two granular alerts — one for missing Driver Monitoring System signals (camera blocked, seatbelt, fatigue, distraction) and one for missing ADAS signals (forward collision, lane departure, pedestrian detection, following distance) — giving fleet safety teams more actionable alerts without new schema.",
-      "stack": ["Node.js", "PostgreSQL"]
-    },
-    {
-      "title": "Cross-System Data Validation Framework",
-      "description": "A configurable tool that compares Azure Parquet exports against live PostgreSQL tables to catch data drift and sync failures. Refactored into a multi-table, config-driven framework with a resilient auto-reconnecting Postgres client and parallel range-download support for large blobs; used to trace recurring data validation failures back to late-arriving telemetry.",
-      "stack": ["Node.js", "PostgreSQL", "Azure Blob Storage"]
-    },
-    {
-      "title": "Git Promotion CLI",
-      "description": "A CLI that automates promoting code through SIT → UAT → PROD branches, with JIRA integration, automatic commit categorization, and merge conflict prediction. Includes an opt-in AI-assisted PR description generator and a companion script that reconstructs commit history reachable only from the SIT branch.",
-      "stack": ["Node.js", "JIRA API", "GitHub CLI", "Groq LLM API"]
-    },
-    {
-      "title": "kubectlNav",
-      "description": "A Tkinter-based desktop tool for browsing Kubernetes logs — split-pane dashboard with a pod status sidebar and a multi-threaded architecture to keep log streaming responsive.",
-      "stack": ["Python", "Tkinter", "kubectl"]
-    }
-  ],
-  "meta": {
-    "title": "Suraj S - Fullstack Developer Portfolio",
-    "description": "Suraj S's portfolio showcasing experience, skills, and projects as a full-stack developer with backend expertise in Node.js, GraphQL, and PostgreSQL/TimescaleDB. Two years building fleet telematics systems at Taabi Mobility, with earlier experience at Reliance and JPMorgan."
-  }
+  ]
 }
