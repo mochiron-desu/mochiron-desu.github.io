@@ -182,6 +182,29 @@
       }
     },
     {
+      "id": "job-search-skill",
+      "title": "job-search-skill",
+      "category": "automation",
+      "visibility": "open-source",
+      "flagship": false,
+      "summary": "Zero-dependency agentic AI skill for Antigravity, Claude Code, Codex, and OpenCode that searches, ranks, and auto-applies to jobs across Naukri, LinkedIn, Instahyre, and Infosys Careers via Chrome DevTools Protocol.",
+      "details": "A portable, privacy-first skill that reuses a persistent Google Chrome CDP session (--remote-debugging-port=9222) for authenticated and SPA-protected job portals without bypassing login walls or CAPTCHAs. Extracts full job descriptions, scores listings against a local user profile across multiple role presets, syncs application history, and supports on-platform auto-apply.",
+      "architectureNotes": [
+        "Zero external dependencies: built strictly with Node.js v22+ built-in WebSocket and fetch alongside Python 3.10+ standard library.",
+        "Multi-portal CDP network interception and DOM extraction across Naukri, LinkedIn, Instahyre, and Infosys Careers with persistent applied_jobs.json tracking.",
+        "Privacy-first design keeps all personal preferences, scoring weights, and browser sessions local without storing credentials in the repository."
+      ],
+      "stack": [
+        "Node.js",
+        "Python",
+        "Chrome DevTools Protocol",
+        "WebSocket"
+      ],
+      "links": {
+        "github": "https://github.com/mochiron-desu/job-search-skill"
+      }
+    },
+    {
       "id": "telegram-antigravity-connector",
       "title": "Telegram Antigravity Connector",
       "category": "automation",
