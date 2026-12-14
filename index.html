@@ -9,13 +9,11 @@
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#121110">
 
-    <!-- TODO: Replace TODO_PRODUCTION_URL with confirmed production domain (e.g. https://mochiron-desu.github.io/) -->
-    <link rel="canonical" href="TODO_PRODUCTION_URL">
+    <link rel="canonical" href="https://mochiron-desu.github.io/">
 
     <!-- Open Graph & Social Metadata -->
     <meta property="og:type" content="website">
-    <!-- TODO: Replace TODO_PRODUCTION_URL with confirmed production domain -->
-    <meta property="og:url" content="TODO_PRODUCTION_URL">
+    <meta property="og:url" content="https://mochiron-desu.github.io/">
     <meta property="og:title" content="Suraj S (@mochiron-desu) - Full Stack Developer">
     <meta property="og:description" content="Full Stack Developer in Bengaluru working with Node.js, Apollo GraphQL Federation, Python, PostgreSQL, Azure data pipelines, and quiet weekend tools.">
     <!-- TODO: Replace TODO_OG_IMAGE_URL with a 1200x630 social preview image URL -->
@@ -32,7 +30,6 @@
     <meta name="twitter:image" content="TODO_OG_IMAGE_URL">
 
     <!-- JSON-LD Person Schema -->
-    <!-- TODO: Replace TODO_PRODUCTION_URL in JSON-LD once production domain is confirmed -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -40,7 +37,7 @@
         "name": "Suraj S.",
         "alternateName": "@mochiron-desu",
         "jobTitle": "Full Stack Developer",
-        "url": "TODO_PRODUCTION_URL",
+        "url": "https://mochiron-desu.github.io/",
         "sameAs": [
             "https://github.com/mochiron-desu",
             "https://www.linkedin.com/in/suraj2003s"
@@ -55,11 +52,12 @@
     <link rel="icon" href="favicon/favicon.ico">
     <link rel="manifest" href="favicon/site.webmanifest">
 
-    <!-- Google Fonts: Newsreader, IBM Plex Sans, IBM Plex Mono (with display=swap & preload) -->
+    <!-- Google Fonts: Newsreader, IBM Plex Sans, IBM Plex Mono (display=optional & non-render-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&display=swap">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&display=optional">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&display=optional" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&display=optional"></noscript>
 
     <!-- Pre-paint theme initialization: follows prefers-color-scheme on first visit, then persists manual choice -->
     <script>
@@ -88,17 +86,17 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.min.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header id="site-header" class="site-header">
         <div class="container header-inner">
-            <a href="#site-header" class="brand" aria-label="Suraj S home">
+            <a href="#site-header" class="brand" aria-label="Suraj S @mochiron-desu home">
                 <span class="brand-name">Suraj S</span>
                 <span class="brand-handle">@mochiron-desu</span>
-                <span class="brand-jp" lang="ja">もちろん</span>
+                <span class="brand-jp" lang="ja" aria-hidden="true">もちろん</span>
             </a>
 
             <nav class="site-nav" aria-label="Primary navigation">
@@ -117,7 +115,7 @@
                     type="button"
                     id="theme-toggle"
                     class="theme-toggle"
-                    aria-label="Dark theme active. Switch to light theme"
+                    aria-label="Night theme active. Switch to day theme"
                     aria-pressed="true"
                 >
                     <svg class="theme-icon icon-moon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -157,7 +155,7 @@
             <div class="container hero-layout">
                 <div class="hero-prose">
                     <p class="hero-kicker">A Quiet Corner of the Internet</p>
-                    <h1 id="hero-name" class="hero-name">Logic for the daylight hours, music and odd little systems after midnight.</h1>
+                    <h1 id="hero-name" class="hero-name">Hey, I'm Suraj, I build software, make music, and work on things that interest me.</h1>
 
                     <div class="hero-body">
                         <p>

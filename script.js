@@ -173,8 +173,8 @@
             toggleBtn.setAttribute(
                 'aria-label',
                 isDark
-                    ? 'Dark theme active. Switch to light theme'
-                    : 'Light theme active. Switch to dark theme'
+                    ? 'Night theme active. Switch to day theme'
+                    : 'Day theme active. Switch to night theme'
             );
             const labelEl = toggleBtn.querySelector('.theme-label');
             if (labelEl) {

@@ -5,7 +5,7 @@
 /* Metric-Matched Font Fallbacks to Minimize CLS */
 @font-face {
     font-family: "Newsreader Fallback";
-    src: local("Georgia"), local("Times New Roman");
+    src: local("Georgia"), local("Times New Roman"), local("Liberation Serif");
     size-adjust: 97%;
     ascent-override: 96%;
     descent-override: 24%;
@@ -14,7 +14,7 @@
 
 @font-face {
     font-family: "IBM Plex Sans Fallback";
-    src: local("Arial"), local("Helvetica Neue"), local("DejaVu Sans");
+    src: local("Arial"), local("Helvetica Neue"), local("DejaVu Sans"), local("Liberation Sans");
     size-adjust: 100%;
     ascent-override: 97%;
     descent-override: 25%;
@@ -23,7 +23,7 @@
 
 @font-face {
     font-family: "IBM Plex Mono Fallback";
-    src: local("DejaVu Sans Mono"), local("Consolas"), local("Menlo");
+    src: local("DejaVu Sans Mono"), local("Consolas"), local("Menlo"), local("Liberation Mono");
     size-adjust: 99%;
     ascent-override: 97%;
     descent-override: 25%;
